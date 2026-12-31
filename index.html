@@ -194,7 +194,7 @@
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/home-refinement.css">
   <link rel="stylesheet" href="assets/css/ai-services.css">
-<link rel="stylesheet" href="assets/css/privacy-controls.css">
+<link rel="stylesheet" href="assets/css/privacy-controls.css?v=20261230">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 </head>
 <body>
@@ -291,9 +291,9 @@
       <div class="hero-offer reveal-right" id="diagnostic-access">
         <div class="hero-offer-card">
           <div class="hero-offer-kicker">Diagnostic Access</div>
-          <h2 class="hero-offer-title">Unlock the 7 Collapse Patterns Diagnostic</h2>
+          <h2 class="hero-offer-title">Take the 7 Collapse Patterns Diagnostic</h2>
           <p class="hero-offer-body">
-            Enter your name and email to unlock the quiz and get routed straight into the right next structural move.
+            Start the diagnostic privately, or leave your email if you would like us to follow up.
           </p>
           <ul class="hero-offer-points">
             <li>3-minute self-assessment</li>
@@ -305,25 +305,26 @@
             action="https://formspree.io/f/xlgokpwp"
             method="POST"
             data-success-redirect="diagnostic.html#quiz"
-            aria-label="Get the free diagnostic">
+            aria-label="Optional diagnostic follow-up form">
             <div class="form-field" style="margin-bottom:var(--sp-3)">
-              <label for="hero-fname">First Name</label>
-              <input type="text" id="hero-fname" name="first_name" placeholder="Your first name" required autocomplete="given-name">
+              <label for="hero-fname">First Name (optional)</label>
+              <input type="text" id="hero-fname" name="first_name" placeholder="Your first name" autocomplete="given-name" maxlength="120">
             </div>
             <div class="form-field" style="margin-bottom:var(--sp-4)">
               <label for="hero-email">Email Address</label>
-              <input type="email" id="hero-email" name="email" placeholder="Your best email" required autocomplete="email">
+              <input type="email" id="hero-email" name="email" placeholder="Your best email" required autocomplete="email" maxlength="254">
             </div>
             <input type="hidden" name="_subject" value="New QuickLaunch Hero Diagnostic Request">
             <input type="hidden" name="form_name" value="Diagnostic Access">
             <input type="hidden" name="entry_point" value="Hero ATF">
             <input type="hidden" name="source_page" value="Homepage">
             <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
-            <button type="submit" class="btn btn-primary btn-lg" style="width:100%">
-              Get Access to the Diagnostic
+            <p class="collection-notice">Formspree processes your request for follow-up. Read the <a href="privacy.html">Privacy Policy</a>. Do not include passwords, medical, payment or confidential client/employee information. Request an NDA before sharing sensitive details. This does not subscribe you to marketing.</p><label class="ql-contact-permission"><input type="checkbox" name="contact_permission" value="yes" required><span>I agree to be contacted about this request.</span></label>
+<button type="submit" class="btn btn-primary btn-lg" style="width:100%">
+              Request follow-up &amp; start diagnostic
             </button>
-            <p class="form-disclaimer">You’ll be redirected straight into the quiz after submit. No spam. Just structural clarity.</p>
-          <p class="collection-notice">We use these details to respond to your request through Formspree. Read our <a href="privacy.html">Privacy Policy</a>. Please omit passwords and sensitive or confidential information. Request an NDA before sensitive discovery. This request does not subscribe you to promotional emails.</p></form>
+            <p class="form-disclaimer">If you want us to follow up, submit your details. You can also start without sharing your email.</p>
+          <p class="collection-notice"><a href="diagnostic.html#quiz">Start diagnostic without sharing my email →</a></p></form>
         </div>
       </div>
     </div>
@@ -425,7 +426,7 @@
         and structure can be diagnosed, designed, and installed.
       </p>
       <a href="#diagnostic-access" class="btn btn-primary btn-lg" style="margin-top:var(--sp-6)">
-        Unlock the Collapse Diagnostic →
+        Start the Collapse Diagnostic →
       </a>
     </div>
   </div>
@@ -839,15 +840,15 @@
           action="https://formspree.io/f/xlgokpwp"
           method="POST"
           data-success-redirect="diagnostic.html#quiz"
-          aria-label="Download free diagnostic form">
+          aria-label="Optional diagnostic follow-up form">
           <div class="form-row">
             <div class="form-field">
-              <label for="magnet-fname">First Name</label>
-              <input type="text" id="magnet-fname" name="first_name" placeholder="Your first name" required autocomplete="given-name">
+              <label for="magnet-fname">First Name (optional)</label>
+              <input type="text" id="magnet-fname" name="first_name" placeholder="Your first name" autocomplete="given-name" maxlength="120">
             </div>
             <div class="form-field">
               <label for="magnet-email">Email Address</label>
-              <input type="email" id="magnet-email" name="email" placeholder="Your best email" required autocomplete="email">
+              <input type="email" id="magnet-email" name="email" placeholder="Your best email" required autocomplete="email" maxlength="254">
             </div>
           </div>
           <input type="hidden" name="_subject" value="New QuickLaunch Diagnostic Request">
@@ -855,11 +856,12 @@
           <input type="hidden" name="entry_point" value="Lead Magnet Section">
           <input type="hidden" name="source_page" value="Homepage">
           <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button type="submit" class="btn btn-primary btn-lg" style="width:100%">
-            Send Me the Diagnostic →
+          <p class="collection-notice">Formspree processes your request for follow-up. Read the <a href="privacy.html">Privacy Policy</a>. Do not include passwords, medical, payment or confidential client/employee information. Request an NDA before sharing sensitive details. This does not subscribe you to marketing.</p><label class="ql-contact-permission"><input type="checkbox" name="contact_permission" value="yes" required><span>I agree to be contacted about this request.</span></label>
+<button type="submit" class="btn btn-primary btn-lg" style="width:100%">
+            Request follow-up &amp; start diagnostic →
           </button>
-          <p class="form-disclaimer">Submit once and you’ll be redirected into the diagnostic. No spam. Unsubscribe anytime.</p>
-        <p class="collection-notice">We use these details to respond to your request through Formspree. Read our <a href="privacy.html">Privacy Policy</a>. Please omit passwords and sensitive or confidential information. Request an NDA before sensitive discovery. This request does not subscribe you to promotional emails.</p></form>
+          <p class="form-disclaimer">Submit to request follow-up, or start the diagnostic without sharing your email.</p>
+        <p class="collection-notice"><a href="diagnostic.html#quiz">Start diagnostic without sharing my email →</a></p></form>
         <div id="magnet-success" class="form-success" role="status" aria-live="polite">
           ✓ Check your inbox - your Collapse Diagnostic is on its way.
         </div>
@@ -933,84 +935,14 @@
      TESTIMONIALS
 ════════════════════════════════════════════════════════════ -->
 <section class="section section--dark" aria-labelledby="proof-heading">
-  <div class="container">
-    <div class="text-center" style="margin-bottom:var(--sp-12)">
-      <div class="section-label reveal">Client Results</div>
-      <h2 class="section-h2 reveal reveal-delay-1" id="proof-heading">
-        Proof That This<br><span class="text-gradient">Pays for Itself.</span>
-      </h2>
-      <p class="section-sub reveal reveal-delay-2" style="margin:0 auto">
-        These are not vague mindset wins. They are avoided waste, faster decisions, clearer alignment, and momentum that no longer collapses back onto the founder.
-      </p>
-    </div>
-    <!-- Proof bar -->
-    <div class="reveal" style="display:flex;justify-content:center;gap:var(--sp-10);margin-bottom:var(--sp-10);flex-wrap:wrap">
-      <div style="text-align:center">
-        <div style="font-family:var(--font-h);font-size:var(--text-3xl);font-weight:900;color:var(--white)">$80K+</div>
-        <div style="font-size:var(--text-xs);color:var(--muted-2);margin-top:var(--sp-1)">wasted product build avoided</div>
-      </div>
-      <div style="text-align:center">
-        <div style="font-family:var(--font-h);font-size:var(--text-3xl);font-weight:900;color:var(--white)">11</div>
-        <div style="font-size:var(--text-xs);color:var(--muted-2);margin-top:var(--sp-1)">buyer commitments before build</div>
-      </div>
-      <div style="text-align:center">
-        <div style="font-family:var(--font-h);font-size:var(--text-3xl);font-weight:900;color:var(--white)">3 hrs</div>
-        <div style="font-size:var(--text-xs);color:var(--muted-2);margin-top:var(--sp-1)">to resolve a 2-year deadlock</div>
-      </div>
-    </div>
-
+  <div class="container"><div class="text-center" style="margin-bottom:var(--sp-8)">
+    <div class="section-label reveal">Decision criteria</div>
+    <h2 class="section-h2 reveal" id="proof-heading">Know what the work is meant to accomplish.</h2>
+    <p class="section-sub reveal" style="margin:0 auto">Agree on deliverables and how to evaluate them before each phase begins. No particular outcome is promised.</p></div>
     <div class="testimonials-grid">
-      <div class="testimonial-card reveal">
-        <div class="testimonial-stars" aria-label="5 stars">★★★★★</div>
-        <blockquote>
-          For the first time in four years, I walked out of a full stakeholder meeting without
-          having to hold everything together myself. Rick didn't give us inspiration - he gave
-          us a governing truth we could actually operate from. The power struggles we'd been
-          dancing around for two years got named, mapped, and resolved in a single session.
-          We haven't re-litigated a major decision since.
-        </blockquote>
-        <div class="testimonial-author">
-          <div class="author-avatar" aria-hidden="true" style="background:linear-gradient(135deg,rgba(10,110,255,0.3),rgba(10,110,255,0.5));font-family:'Montserrat',sans-serif;font-size:0.875rem;font-weight:800;letter-spacing:0.04em">TV</div>
-          <div class="author-info">
-            <strong>Tara Voss</strong>
-            <span>Co-Founder, Rooted Ground Collective - Asheville, NC</span>
-          </div>
-        </div>
-      </div>
-      <div class="testimonial-card testimonial-card--featured reveal reveal-delay-1">
-        <div class="testimonial-stars" aria-label="5 stars">★★★★★</div>
-        <blockquote>
-          We were literally 60 days out from spending $80K building a product no one had
-          confirmed they'd pay for. Phase 2 stopped that cold. The MVP Blueprint wasn't just
-          a document - it was a live decision engine. We ran the presale window, got 11
-          commitments, rewrote the scope entirely, and launched something people actually
-          wanted. Rick's process saved us from a very expensive lesson.
-        </blockquote>
-        <div class="testimonial-author">
-          <div class="author-avatar" aria-hidden="true" style="background:linear-gradient(135deg,rgba(255,107,43,0.35),rgba(255,107,43,0.55));font-family:'Montserrat',sans-serif;font-size:0.875rem;font-weight:800;letter-spacing:0.04em">MC</div>
-          <div class="author-info">
-            <strong>Marcus Chen</strong>
-            <span>Co-Founder &amp; CTO, Pathfinder Labs - Austin, TX</span>
-          </div>
-        </div>
-      </div>
-      <div class="testimonial-card reveal reveal-delay-2">
-        <div class="testimonial-stars" aria-label="5 stars">★★★★★</div>
-        <blockquote>
-          I stepped in as fractional COO with zero formal authority and a leadership team that
-          hadn't genuinely agreed on anything in 18 months. The Purpose Workshop created a
-          shared operating truth in three hours that became the reference document for every
-          significant decision for the next two quarters. The skeptics were the first ones
-          citing it in meetings. That's when I knew it was real.
-        </blockquote>
-        <div class="testimonial-author">
-          <div class="author-avatar" aria-hidden="true" style="background:linear-gradient(135deg,rgba(34,197,94,0.3),rgba(34,197,94,0.5));font-family:'Montserrat',sans-serif;font-size:0.875rem;font-weight:800;letter-spacing:0.04em">PA</div>
-          <div class="author-info">
-            <strong>Priya Anand</strong>
-            <span>Fractional COO, Clarity Works Consulting</span>
-          </div>
-        </div>
-      </div>
+      <div class="testimonial-card reveal"><h3>Clarify the decision</h3><p>Record stakeholder alignment, unresolved questions, and the next decision in a shared findings report.</p></div>
+      <div class="testimonial-card reveal"><h3>Test demand before building</h3><p>Document market evidence, assumptions and a go, no-go or pivot recommendation before committing to more development.</p></div>
+      <div class="testimonial-card reveal"><h3>Make execution visible</h3><p>Define roles, ownership and implementation milestones people can work from.</p></div>
     </div>
   </div>
 </section>
@@ -1278,7 +1210,7 @@
       </div>
       <div class="final-trust reveal" style="margin-top:var(--sp-10)">
         <span>Not ready yet?</span>
-        <a href="#diagnostic-access"> Unlock the Collapse Diagnostic first →</a>
+        <a href="#diagnostic-access"> Start the Collapse Diagnostic first →</a>
       </div>
     </div>
   </div>
@@ -1385,7 +1317,7 @@
 <div class="legal-footer"><div class="container"><nav aria-label="Legal and privacy"><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="cookies.html">Cookies</a><a href="disclaimers.html">Disclaimers</a><a href="accessibility.html">Accessibility</a><a href="contact.html">Contact</a><button type="button" data-cookie-settings hidden>Cookie settings</button></nav><p>Rick Broider DBA QuickLaunch Consulting · Austin, Texas</p></div></div></footer>
 
 <script src="assets/js/site-config.js"></script>
-<script src="assets/js/privacy-controls.js"></script>
-<script src="assets/js/main.js"></script>
+<script src="assets/js/privacy-controls.js?v=20261230"></script>
+<script src="assets/js/main.js?v=20261230"></script>
 </body>
 </html>

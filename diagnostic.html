@@ -422,7 +422,7 @@
       }
     }
   </style>
-<link rel="stylesheet" href="assets/css/privacy-controls.css">
+<link rel="stylesheet" href="assets/css/privacy-controls.css?v=20261230">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 </head>
 <body>
@@ -538,7 +538,7 @@
           </div>
 
           <p class="collection-notice">This assessment is an educational reflection tool, not a prediction, professional diagnosis or compliance certification. Your answers are calculated in your browser. Read the <a href="disclaimers.html">Disclaimers</a>.</p>
-<form id="diagnostic-quiz" aria-label="QuickLaunch diagnostic quiz">
+<form id="diagnostic-quiz" method="dialog" aria-label="QuickLaunch diagnostic quiz">
             <div class="quiz-stack">
               <div class="quiz-question">
                 <div class="quiz-question-title">1. Governance Shadow</div>
@@ -612,9 +612,9 @@
             </div>
 
             <div class="quiz-meta">
-              <button type="submit" class="btn btn-primary btn-lg" style="width:100%">Show My Result</button>
+              <button type="submit" data-quiz-submit disabled class="btn btn-primary btn-lg" style="width:100%">Show My Result</button><noscript><p>Enable JavaScript to calculate your private result. Nothing will be submitted while JavaScript is disabled.</p></noscript>
               <p>
-                This does not store answers. It gives visitors an immediate read on which structural patterns are most likely active, then points them toward the right next step.
+                Answers remain in the current page and are not submitted or stored. No email or analytics is required. The result is an educational self-assessment, not a validated prediction. <a href="privacy.html">Privacy Policy</a>.
               </p>
             </div>
           </form>
@@ -894,7 +894,7 @@
 <div class="legal-footer"><div class="container"><nav aria-label="Legal and privacy"><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="cookies.html">Cookies</a><a href="disclaimers.html">Disclaimers</a><a href="accessibility.html">Accessibility</a><a href="contact.html">Contact</a><button type="button" data-cookie-settings hidden>Cookie settings</button></nav><p>Rick Broider DBA QuickLaunch Consulting · Austin, Texas</p></div></div></footer>
 
 <script src="assets/js/site-config.js"></script>
-<script src="assets/js/privacy-controls.js"></script>
-<script src="assets/js/main.js"></script>
+<script src="assets/js/privacy-controls.js?v=20261230"></script>
+<script src="assets/js/main.js?v=20261230"></script>
 </body>
 </html>

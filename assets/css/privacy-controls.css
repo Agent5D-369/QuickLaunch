@@ -27,3 +27,7 @@ html,body { overflow-x:clip; }
 @media(min-width:40rem) { .privacy-banner { padding:var(--space-md) var(--space-lg); } }
 @media(prefers-reduced-motion:reduce) { .privacy-actions button,.legal-button { transition:none; } }
 @media print { .privacy-banner,.privacy-dialog,.legal-footer button { display:none!important; } }
+
+.ql-contact-permission { display:flex;align-items:flex-start;gap:12px;margin:12px 0 16px;font-size:var(--text-small);line-height:1.5; }
+.ql-contact-permission input[type="checkbox"]{width:24px;height:24px;min-height:24px;flex:0 0 24px;margin:0;accent-color:var(--color-accent);}
+.ql-contact-permission input:focus-visible{outline:2px solid var(--color-focus);outline-offset:4px;}

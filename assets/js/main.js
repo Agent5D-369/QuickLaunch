@@ -5,30 +5,9 @@
 
 'use strict';
 
-const DIAGNOSTIC_ACCESS_KEY = 'quicklaunchDiagnosticAccess';
 
 function trackEvent(name, params = {}) {
   if (window.QuickLaunchPrivacy) window.QuickLaunchPrivacy.track(name, params);
-}
-
-function grantDiagnosticAccess() {
-  try {
-    localStorage.setItem(DIAGNOSTIC_ACCESS_KEY, JSON.stringify({ grantedAt: Date.now() }));
-  } catch {}
-}
-
-function hasDiagnosticAccess() {
-  try {
-    const raw = localStorage.getItem(DIAGNOSTIC_ACCESS_KEY);
-    if (!raw) return false;
-    const parsed = JSON.parse(raw);
-    const valid = parsed && Number.isFinite(parsed.grantedAt) && parsed.grantedAt <= Date.now()
-      && Date.now() - parsed.grantedAt < 30 * 24 * 60 * 60 * 1000;
-    if (!valid) localStorage.removeItem(DIAGNOSTIC_ACCESS_KEY);
-    return Boolean(valid);
-  } catch {
-    return false;
-  }
 }
 
 // ── SCROLL PROGRESS BAR ──────────────────────────────────────
@@ -264,7 +243,7 @@ function hasDiagnosticAccess() {
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (!btn) return;
+      if (!btn || btn.disabled) return;
 
       const originalText = btn.textContent;
       const successRedirect = form.dataset.successRedirect;
@@ -278,12 +257,6 @@ function hasDiagnosticAccess() {
         if (!data.has('form_id') && form.id) {
           data.append('form_id', form.id);
         }
-        if (!data.has('page_url')) {
-          data.append('page_url', window.location.origin + window.location.pathname);
-        }
-        if (!data.has('page_title')) {
-          data.append('page_title', document.title);
-        }
         const res  = await fetch(form.action, {
           method: 'POST',
           body: data,
@@ -296,9 +269,6 @@ function hasDiagnosticAccess() {
             destination: successRedirect || 'inline_success'
           });
           if (successRedirect) {
-            if (successRedirect.includes('diagnostic.html')) {
-              grantDiagnosticAccess();
-            }
             window.location.href = successRedirect;
             return;
           }
@@ -350,7 +320,7 @@ function hasDiagnosticAccess() {
     }
 
     if (href.includes('apply.html') && href.includes('#fit-call')) {
-      trackEvent('book_fit_call_click', { href, label });
+      trackEvent('fit_call_click', { href, label });
       return;
     }
 
@@ -359,7 +329,7 @@ function hasDiagnosticAccess() {
       return;
     }
 
-    if (href.includes('#diagnostic-access')) {
+    if (href.includes('#diagnostic-access') || href.includes('diagnostic.html#quiz')) {
       trackEvent('diagnostic_access_click', { href, label });
       return;
     }
@@ -370,14 +340,6 @@ function hasDiagnosticAccess() {
   });
 })();
 
-(function initDiagnosticAccessGate() {
-  const path = window.location.pathname || '';
-  if (!/diagnostic\.html$/i.test(path)) return;
-  try { localStorage.setItem('qlStorageProbe', '1'); localStorage.removeItem('qlStorageProbe'); }
-  catch { return; } // Storage blocking must not cause a repeated inquiry loop.
-  if (hasDiagnosticAccess()) return;
-  window.location.replace('index.html#diagnostic-access');
-})();
 
 // DIAGNOSTIC QUIZ SCORING
 (function initDiagnosticQuiz() {
@@ -428,7 +390,10 @@ function hasDiagnosticAccess() {
     let ctaLabel = 'See the Full Path';
     let ctaHref = 'the-path.html';
 
-    if (roundedScore >= 4) {
+    if (score === 0) {
+      level = "No active patterns flagged";
+      copy = "Your answers did not flag these seven patterns. This self-assessment is not a prediction; revisit it as your project changes.";
+    } else if (roundedScore >= 4) {
       level = 'Critical';
       copy = 'Multiple collapse patterns look active at once. This is less of a small leak and more of a systems-level strain that deserves immediate structural repair.';
       ctaLabel = 'Book a Fit Call';
@@ -461,6 +426,8 @@ function hasDiagnosticAccess() {
     result.classList.add('show');
     result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   });
+  const submit = quiz.querySelector('[data-quiz-submit]');
+  if (submit) submit.disabled = false;
 })();
 
 // ── ACTIVE NAV LINK HIGHLIGHTING ─────────────────────────────

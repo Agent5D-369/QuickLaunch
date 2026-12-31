@@ -255,7 +255,7 @@
     }
   </style>
   <link rel="stylesheet" href="assets/css/seo-refinement.css">
-<link rel="stylesheet" href="assets/css/privacy-controls.css">
+<link rel="stylesheet" href="assets/css/privacy-controls.css?v=20261230">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 </head>
 <body>
@@ -465,21 +465,21 @@
               <div class="form-row">
                 <div class="form-field">
                   <label for="apply-fname">First Name *</label>
-                  <input type="text" id="apply-fname" name="first_name" required autocomplete="given-name" placeholder="First name">
+                  <input type="text" id="apply-fname" name="first_name" required autocomplete="given-name" placeholder="First name" maxlength="120">
                 </div>
                 <div class="form-field">
                   <label for="apply-lname">Last Name *</label>
-                  <input type="text" id="apply-lname" name="last_name" required autocomplete="family-name" placeholder="Last name">
+                  <input type="text" id="apply-lname" name="last_name" required autocomplete="family-name" placeholder="Last name" maxlength="120">
                 </div>
               </div>
               <div class="form-row">
                 <div class="form-field">
                   <label for="apply-email">Email Address *</label>
-                  <input type="email" id="apply-email" name="email" required autocomplete="email" placeholder="your@email.com">
+                  <input type="email" id="apply-email" name="email" required autocomplete="email" placeholder="your@email.com" maxlength="254">
                 </div>
                 <div class="form-field">
                   <label for="apply-org">Organization / Project</label>
-                  <input type="text" id="apply-org" name="organization" placeholder="Company or project name" autocomplete="organization">
+                  <input type="text" id="apply-org" name="organization" placeholder="Company or project name" autocomplete="organization" maxlength="160">
                 </div>
               </div>
 
@@ -546,13 +546,13 @@
               <div class="form-field" style="margin-bottom:var(--sp-4)">
                 <label for="apply-pain">What's the most expensive problem you're sitting with right now? *</label>
                 <textarea id="apply-pain" name="primary_pain" rows="4" required
-                  placeholder="Be as specific as possible. What happens if this stays unresolved for another 6 months?"></textarea>
+                  placeholder="Be as specific as possible. What happens if this stays unresolved for another 6 months?" maxlength="2000"></textarea>
               </div>
 
               <div class="form-field" style="margin-bottom:var(--sp-4)">
                 <label for="apply-tried">What have you already tried to fix this?</label>
                 <textarea id="apply-tried" name="tried" rows="3"
-                  placeholder="Coaches, courses, consultants, retreats, reorganizations... what's been attempted?"></textarea>
+                  placeholder="Coaches, courses, consultants, retreats, reorganizations... what's been attempted?" maxlength="2000"></textarea>
               </div>
 
               <!-- Which entry point -->
@@ -599,14 +599,15 @@
               <div class="form-field" style="margin-bottom:var(--sp-8)">
                 <label for="apply-notes">Anything else you want us to know?</label>
                 <textarea id="apply-notes" name="notes" rows="3"
-                  placeholder="Team size, timeline urgency, budget context, relevant backstory - anything helpful."></textarea>
+                  placeholder="Team size, timeline urgency, budget context, relevant backstory - anything helpful." maxlength="2000"></textarea>
               </div>
 
-              <button type="submit" class="btn btn-primary btn-xl" style="width:100%">
+              <p class="collection-notice">Formspree processes your request for follow-up. Read the <a href="privacy.html">Privacy Policy</a>. Do not include passwords, medical, payment or confidential client/employee information. Request an NDA before sharing sensitive details. This does not subscribe you to marketing.</p><label class="ql-contact-permission"><input type="checkbox" name="contact_permission" value="yes" required><span>I agree to be contacted about this request.</span></label>
+<button type="submit" class="btn btn-primary btn-xl" style="width:100%">
                 Submit Application →
               </button>
               <p class="form-disclaimer">Short application. Human review. Clear recommendation within 48 hours.</p>
-            <p class="collection-notice">We use these details to respond to your request through Formspree. Read our <a href="privacy.html">Privacy Policy</a>. Please omit passwords and sensitive or confidential information. Request an NDA before sensitive discovery. This request does not subscribe you to promotional emails.</p></form>
+            </form>
             <div id="apply-success" class="form-success" role="status" aria-live="polite">
               <strong style="display:block;font-size:var(--text-xl);margin-bottom:var(--sp-3)">✓ Application received.</strong>
               We’ll review your application and reply within 48 hours with the clearest next step.
@@ -653,17 +654,17 @@
               <div class="form-row">
                 <div class="form-field">
                   <label for="fit-fname">First Name *</label>
-                  <input type="text" id="fit-fname" name="first_name" required autocomplete="given-name" placeholder="First name">
+                  <input type="text" id="fit-fname" name="first_name" required autocomplete="given-name" placeholder="First name" maxlength="120">
                 </div>
                 <div class="form-field">
                   <label for="fit-email">Email Address *</label>
-                  <input type="email" id="fit-email" name="email" required autocomplete="email" placeholder="your@email.com">
+                  <input type="email" id="fit-email" name="email" required autocomplete="email" placeholder="your@email.com" maxlength="254">
                 </div>
               </div>
               <div class="form-row">
                 <div class="form-field">
                   <label for="fit-org">Organization / Project</label>
-                  <input type="text" id="fit-org" name="organization" placeholder="Company or project name" autocomplete="organization">
+                  <input type="text" id="fit-org" name="organization" placeholder="Company or project name" autocomplete="organization" maxlength="160">
                 </div>
                 <div class="form-field">
                   <label for="fit-urgency">How urgent is this?</label>
@@ -678,19 +679,20 @@
               <div class="form-field" style="margin-bottom:var(--sp-4)">
                 <label for="fit-problem">What's the core problem you want help diagnosing? *</label>
                 <textarea id="fit-problem" name="primary_pain" rows="4" required
-                  placeholder="One short paragraph is perfect. What feels stuck, costly, or unstable right now?"></textarea>
+                  placeholder="One short paragraph is perfect. What feels stuck, costly, or unstable right now?" maxlength="2000"></textarea>
               </div>
               <div class="form-field" style="margin-bottom:var(--sp-8)">
                 <label for="fit-context">Anything useful before we reply?</label>
                 <textarea id="fit-context" name="notes" rows="3"
-                  placeholder="Team size, stage, collapse pattern score, timeline, or anything else that helps."></textarea>
+                  placeholder="Team size, stage, collapse pattern score, timeline, or anything else that helps." maxlength="2000"></textarea>
               </div>
 
-              <button type="submit" class="btn btn-primary btn-xl" style="width:100%">
+              <p class="collection-notice">Formspree processes your request for follow-up. Read the <a href="privacy.html">Privacy Policy</a>. Do not include passwords, medical, payment or confidential client/employee information. Request an NDA before sharing sensitive details. This does not subscribe you to marketing.</p><label class="ql-contact-permission"><input type="checkbox" name="contact_permission" value="yes" required><span>I agree to be contacted about this request.</span></label>
+<button type="submit" class="btn btn-primary btn-xl" style="width:100%">
                 Request My Fit Call →
               </button>
               <p class="form-disclaimer">You’ll hear back within 48 hours with the next step or a direct scheduling link.</p>
-            <p class="collection-notice">We use these details to respond to your request through Formspree. Read our <a href="privacy.html">Privacy Policy</a>. Please omit passwords and sensitive or confidential information. Request an NDA before sensitive discovery. This request does not subscribe you to promotional emails.</p></form>
+            </form>
             <div id="fit-call-success" class="form-success" role="status" aria-live="polite">
               <strong style="display:block;font-size:var(--text-xl);margin-bottom:var(--sp-3)">✓ Fit call request received.</strong>
               We’ll reply within 48 hours with the right next step. If you want to move faster, you can also grab a time directly here:
@@ -785,8 +787,8 @@
 <div class="legal-footer"><div class="container"><nav aria-label="Legal and privacy"><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="cookies.html">Cookies</a><a href="disclaimers.html">Disclaimers</a><a href="accessibility.html">Accessibility</a><a href="contact.html">Contact</a><button type="button" data-cookie-settings hidden>Cookie settings</button></nav><p>Rick Broider DBA QuickLaunch Consulting · Austin, Texas</p></div></div></footer>
 
 <script src="assets/js/site-config.js"></script>
-<script src="assets/js/privacy-controls.js"></script>
-<script src="assets/js/main.js"></script>
+<script src="assets/js/privacy-controls.js?v=20261230"></script>
+<script src="assets/js/main.js?v=20261230"></script>
 <script>
 // Tab switcher for apply page
 function switchTab(tab) {

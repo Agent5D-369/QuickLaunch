@@ -7,7 +7,10 @@
   const ttl = DAYS * 86400000;
   const config = window.QUICKLAUNCH_CONFIG || {};
   const id = config.ga4MeasurementId;
+  const diagnosticPage = /\/diagnostic\.html$/i.test(location.pathname);
   let active = false;
+  let storageFailed = false;
+  try { localStorage.removeItem('quicklaunchDiagnosticAccess'); } catch {}
   let saved = read();
   const signal = () => navigator.globalPrivacyControl === true || navigator.doNotTrack === '1' || window.doNotTrack === '1';
   function read() {
@@ -20,7 +23,7 @@
     } catch {}
     return null;
   }
-  function allowed() { return Boolean(saved && saved.analytics && saved.expiresAt > Date.now() && !signal()); }
+  function allowed() { return Boolean(!diagnosticPage && !storageFailed && saved && saved.analytics && saved.expiresAt > Date.now() && !signal()); }
   function cleanUrl(value) {
     try { const url = new URL(value, location.href); return url.origin + url.pathname; } catch { return ''; }
   }
@@ -56,11 +59,11 @@
   }
   function stop() {
     if (id) window['ga-disable-' + id] = true;
-    clearAnalyticsCookies();
+    if (!diagnosticPage || !saved?.analytics || signal() || storageFailed) clearAnalyticsCookies();
   }
   const eventNames = new Set(['generate_lead','fit_call_click','apply_path_click','diagnostic_access_click','view_path_click']);
   window.QuickLaunchPrivacy = {
-    track(name, params) {
+    track(name, params = {}) {
       if (!allowed() || !active || !eventNames.has(name) || typeof window.gtag !== 'function') return;
       const safe = {};
       if (['hero-lead-form','magnet-form','apply-form','fit-call-form'].includes(params.form_id)) safe.form_id = params.form_id;
@@ -73,17 +76,17 @@
   const banner = document.createElement('section');
   banner.className='privacy-banner'; banner.setAttribute('aria-label','Analytics choice');
   banner.innerHTML='<h2>Your analytics choice</h2><p>Essential storage supports requested features. Optional analytics helps us understand site use. You can reject analytics and still use the site. <a href="cookies.html">Cookie Policy</a> · <a href="privacy.html">Privacy Policy</a></p><div class="privacy-actions"><button type="button" data-choice="yes">Accept analytics</button><button type="button" data-choice="no">Reject optional</button><button type="button" data-manage>Manage choices</button></div><p class="privacy-feedback" role="status"></p>';
-  banner.hidden = Boolean(saved || signal()); document.body.appendChild(banner);
+  banner.hidden = Boolean(diagnosticPage || saved || signal()); document.body.appendChild(banner);
   const dialog = document.createElement('dialog');
   dialog.className='privacy-dialog'; dialog.setAttribute('aria-labelledby','privacy-title');
-  dialog.innerHTML='<h2 id="privacy-title">Cookie settings</h2><p>Requested functionality stays available. Analytics is optional and off until you choose it.</p><p><strong>Essential storage</strong><br>Remembers this choice and requested diagnostic access.</p><label class="privacy-choice"><input type="checkbox" id="analytics-choice"><span>Analytics<small>Google Analytics visit and interaction measurement</small></span></label><p id="privacy-signal"></p><p>Read the <a href="cookies.html">Cookie Policy</a>. You can change this choice later.</p><div class="privacy-actions"><button type="button" data-save>Save choices</button><button type="button" data-choice="no">Reject optional</button><button type="button" data-close>Close</button></div><p class="privacy-feedback" role="status"></p>';
+  dialog.innerHTML='<h2 id="privacy-title">Cookie settings</h2><p>Requested functionality stays available. Analytics is optional and off until you choose it.</p><p><strong>Essential storage</strong><br>Remembers this choice. Diagnostic access no longer requires storage.</p><label class="privacy-choice"><input type="checkbox" id="analytics-choice"><span>Analytics<small>Google Analytics visit and interaction measurement</small></span></label><p id="privacy-signal"></p><p>Read the <a href="cookies.html">Cookie Policy</a>. You can change this choice later.</p><div class="privacy-actions"><button type="button" data-save>Save choices</button><button type="button" data-choice="no">Reject optional</button><button type="button" data-close>Close</button></div><p class="privacy-feedback" role="status"></p>';
   document.body.appendChild(dialog);
   const toggle=dialog.querySelector('input');
   let returnFocus=null;
   function open(event) {
     returnFocus=event?.currentTarget || document.activeElement;
-    saved=read(); toggle.checked=allowed(); toggle.disabled=signal();
-    dialog.querySelector('#privacy-signal').textContent=signal() ? 'Your browser privacy signal keeps analytics off.' : '';
+    saved=read(); toggle.checked=Boolean(saved?.analytics && !signal()); toggle.disabled=signal();
+    dialog.querySelector('#privacy-signal').textContent=signal() ? 'Your browser privacy signal keeps analytics off.' : diagnosticPage ? 'Analytics is always off on this diagnostic page. This preference applies on other pages.' : '';
     dialog.querySelector('.privacy-feedback').textContent='';
     dialog.showModal();
   }
@@ -93,12 +96,12 @@
     const value={version:VERSION,analytics:Boolean(analytics && !signal()),savedAt:Date.now(),expiresAt:Date.now()+ttl};
     try { localStorage.setItem(KEY,JSON.stringify(value)); }
     catch {
-      saved=null; stop();
+      storageFailed=true; saved=null; try { localStorage.removeItem(KEY); } catch {} stop();
       container.querySelector('.privacy-feedback').textContent='Your browser blocked preference storage. Analytics stays off. Allow site storage to save a choice.';
       container.removeAttribute('aria-busy'); return;
     }
     const mustUnload=active && !value.analytics;
-    saved=value; banner.hidden=true;
+    storageFailed=false; saved=value; banner.hidden=true;
     container.querySelector('.privacy-feedback').textContent='Choice saved.';
     container.removeAttribute('aria-busy');
     if(dialog.open) close();
@@ -114,9 +117,19 @@
   document.querySelectorAll('[data-cookie-settings]').forEach(button=>{button.hidden=false;button.addEventListener('click',open);});
   document.querySelectorAll('[data-print]').forEach(button=>{button.hidden=false;button.addEventListener('click',()=>window.print());});
   document.querySelectorAll('[data-reset-diagnostic]').forEach(button=>{button.hidden=false;button.addEventListener('click',()=>{
-    try {localStorage.removeItem('quicklaunchDiagnosticAccess');document.querySelector('#storage-status').textContent='Diagnostic access reset.';}
+    try {localStorage.removeItem('quicklaunchDiagnosticAccess');document.querySelector('#storage-status').textContent='Legacy diagnostic access record cleared.';}
     catch {document.querySelector('#storage-status').textContent='Browser storage is unavailable. Clear site data in your browser settings if needed.';}
   });});
-  window.addEventListener('storage',event=>{if(event.key===KEY){saved=read();if(!allowed()){stop();if(active)location.reload();}else start();}});
-  window.addEventListener('pageshow',()=>{saved=read();if(!allowed()){stop();if(active)location.reload();}});
+  function syncPreference() {
+    saved=read();
+    if (!allowed()) {
+      stop();
+      if (active) { location.reload(); return; }
+      banner.hidden=Boolean(diagnosticPage || saved || signal());
+    } else start();
+  }
+  window.addEventListener('storage',event=>{if(event.key===KEY || event.key===null)syncPreference();});
+  window.addEventListener('pageshow',syncPreference);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncPreference();});
+  setInterval(syncPreference, 30000);
 })();
